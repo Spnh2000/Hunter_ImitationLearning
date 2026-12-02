@@ -44,8 +44,9 @@ it crashes on 67 % of runs where the DAgger policy crashes on none.
 
 | file | trained on |
 |---|---|
-| `bc_mlp_s*.pt`, `bc_stacked_s*.pt` | expert demonstrations only (behaviour cloning) |
-| `dagger_mlp_s*.pt`, `dagger_stacked_s*.pt` | + expert corrections of the student's own mistakes (DAgger) |
+| `bc_mlp_s*.pt`, `bc_stacked_s*.pt`, `bc_discrete_s*.pt` | expert demonstrations only (behaviour cloning) |
+| `dagger_mlp_s*.pt`, `dagger_stacked_s*.pt`, `dagger_discrete_s*.pt` | + expert corrections of the student's own mistakes (DAgger) |
+| `balanced_mlp_s*.pt` | the DAgger data, rebalanced 50/50 between expert and corrections |
 
 `s0/s1/s2` are training seeds. Each `.pt.json` holds that model's scores and
 full training history.
@@ -71,8 +72,8 @@ ros2 run hunter_dataset evaluate_policies \
     --out results/my_eval --laps 1.5 pid checkpoints/final/*.pt
 ```
 
-About 12 h for the 12 policies in `checkpoints/final/` plus the expert, at roughly
-20 minutes per run on average (a crashing policy finishes in about 5).
+About 21 h for the 21 policies in `checkpoints/final/` plus the expert (66 runs),
+at roughly 20 minutes per run on average (a crashing policy finishes in about 5).
 
 To rebuild the dataset from scratch (~20 h of simulation):
 

@@ -61,9 +61,9 @@ datasets/**/*.hdf5
 # every retrain rewrites every byte, so git cannot delta-compress them and each
 # retrain would add its full size to history permanently. Two exceptions are
 # tracked, because "regenerable by il_train" is weaker than it sounds -- the
-# dataset is 3.7 GB and also untracked, and CPU reductions depend on thread
+# dataset is 2.4 GB and also untracked, and CPU reductions depend on thread
 # count, so a rerun reproduces the statistics but not the file:
-#   final/     the checkpoints the reported results were produced from (~25 MB)
+#   final/     all 21 checkpoints the reported results were produced from (~28 MB)
 #   *.pt.json  the metrics behind every number in the docs (small, text, diffs)
 checkpoints/*
 !checkpoints/final/

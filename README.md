@@ -147,20 +147,25 @@ scripts/watch_policy.sh checkpoints/final/bc_mlp_s0.pt     Montreal    2.7
 scripts/watch_policy.sh checkpoints/final/bc_stacked_s1.pt Silverstone 2.7
 ```
 
-Same networks, trained only on expert demonstrations. In the 2.7 m/s evaluation every shipped BC checkpoint crashed on Montreal and 5 of 6 crashed on Silverstone, while all of them finished São Paulo — so pick Montreal or Silverstone at 2.7 to see the failure.
+Same networks, trained only on expert demonstrations. In the 2.7 m/s evaluation all 9 BC checkpoints crashed on Montreal and 8 of 9 crashed on Silverstone (the ninth got stuck), while all of them finished São Paulo — so pick Montreal or Silverstone at 2.7 to see the failure.
 
 ### All shipped checkpoints
+
+Every policy in the [results table](#results) ships — 21 checkpoints, about 0.9 MB each.
 
 | file | data | architecture |
 |---|---|---|
 | `bc_mlp_s{0,1,2}.pt` | expert demonstrations only | MLP on the current scan |
 | `bc_stacked_s{0,1,2}.pt` | expert demonstrations only | MLP on the last 3 scans |
+| `bc_discrete_s{0,1,2}.pt` | expert demonstrations only | MLP choosing from 21 steering × 21 speed bins |
 | `dagger_mlp_s{0,1,2}.pt` | + DAgger corrections | MLP on the current scan |
 | `dagger_stacked_s{0,1,2}.pt` | + DAgger corrections | MLP on the last 3 scans |
+| `dagger_discrete_s{0,1,2}.pt` | + DAgger corrections | MLP choosing from 21 steering × 21 speed bins |
+| `balanced_mlp_s{0,1,2}.pt` | + DAgger corrections, rebalanced 50/50 | MLP on the current scan |
 
-`s0/s1/s2` are training seeds; each `.pt.json` next to a checkpoint holds its scores and training history. The architecture is read from the checkpoint automatically.
+`s0/s1/s2` are training seeds; each `.pt.json` next to a checkpoint holds its scores and training history. The architecture is read from the checkpoint automatically, e.g. `scripts/watch_policy.sh checkpoints/final/balanced_mlp_s0.pt Montreal 2.7`.
 
-**Not shipped:** the discretised (`bc_discrete_*`, `dagger_discrete_*`), rebalanced (`balanced_mlp_*`) and per-round DAgger (`dagger_mlp_it*`) weights — only their `.pt.json` metrics are in the repo. To watch them, train them first (needs the dataset, see [below](#training-and-evaluation-pipeline)), then pass the new file, e.g. `scripts/watch_policy.sh checkpoints/balanced_mlp_s0.pt Montreal 2.7`.
+**Not shipped:** the per-round DAgger students (`dagger_mlp_it*`) — only their `.pt.json` metrics are in [`checkpoints/`](checkpoints/). Retraining them needs the dataset, see [below](#training-and-evaluation-pipeline).
 
 ---
 
@@ -233,7 +238,7 @@ ros2 run hunter_il il_train --config $CFG --arch discrete --data-dir datasets/ra
     --out checkpoints/dagger_discrete_s0.pt --seed 0 --tag dagger
 ```
 
-`--arch` is `mlp`, `stacked` or `discrete`; add `--balance` for the 50/50 mix. Without the dataset you can still re-run the evaluation on the shipped checkpoints (step 6 with `checkpoints/final/*.pt`, about 12 h).
+`--arch` is `mlp`, `stacked` or `discrete`; add `--balance` for the 50/50 mix. Without the dataset you can still re-run the evaluation on the shipped checkpoints (step 6 with `checkpoints/final/*.pt`, about 21 h for all 21 policies plus the expert).
 
 ### Running the expert without the learning stack
 

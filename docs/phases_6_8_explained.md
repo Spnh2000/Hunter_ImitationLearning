@@ -425,8 +425,9 @@ student is retrained on everything so far.
 The safety property is structural: `pid_shadow` and `pid_tracker` share the
 same control law (`PidCore`) but `pid_shadow` **has no command-publisher
 member**. A shadow that steers the robot is not a state the type can express.
-This matters because the README's very first troubleshooting entry is two
-controllers commanding the robot at once, and DAgger runs an expert beside the
+This matters because two controllers commanding the robot at once is a known
+failure of this stack — the duplicate-tracker entry in the
+[troubleshooting table](TECHNICAL_REFERENCE.md#troubleshooting) — and DAgger runs an expert beside the
 student by design.
 
 On a crash: the approach trajectory is **kept** — those recovery states are the
@@ -565,7 +566,10 @@ s ~ 147 m).
   imitating a demonstrator that never needs to.
 - **Iteration 2 failed completely** — 15/15 rollouts `stuck` or
   `too_many_crashes`; iterations 3-4 recovered unaided. Its rows were still
-  trained on (expert-labelled student states up to each crash). Reproduced across both runs of the experiment. Unexplained.
+  trained on (expert-labelled student states up to each crash). Iteration 2
+  was also the worst round of the first, invalidated run (§5.3) — 6 of 15
+  rollouts failed there, 54 crashes — but only the valid run lost every
+  rollout. Unexplained.
 - 58 of 75 rollouts completed (iteration 2's 15 and 2 from iteration 5 failed),
   but the training set holds ALL 75: 566,831 DAgger rows, 76,392 of them from
   the 17 failed rollouts (checkpoints/dagger_mlp_s0.pt.json `runs`).

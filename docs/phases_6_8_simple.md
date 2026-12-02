@@ -572,8 +572,9 @@ good enough depends on the corridor: on Montreal, whose margin is 0.66 m, a
   rows were still used for training: up to each crash they are the student's
   own states labelled by the teacher, which is what DAgger collects. Rounds
   3–4 then ran all 30 rollouts without a crash; in round 5 two Monza rollouts
-  failed at the same point (s ≈ 147 m). Round 2's failure happened in both
-  runs of the experiment, so it is reproducible and unexplained.
+  failed at the same point (s ≈ 147 m). Round 2 was also the worst round of
+  the earlier run that had to be thrown away (6 of 15 rollouts failed there),
+  but only in the final run did all 15 fail. Nobody knows why yet.
 
 ---
 

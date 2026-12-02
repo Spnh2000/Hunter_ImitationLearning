@@ -396,8 +396,9 @@ to have silently, not merely absent today.
   carries the load. Per-wheel sensors are the fix; adding them changes what
   `trigger` means across datasets, so it belongs between collections.
 - **DAgger iteration 2 failed outright** — all 15 rollouts stuck or crashing,
-  though its rows were still trained on; iterations 3–4 recovered unaided. It happened in
-  **both** runs of the experiment, so it is reproducible and unexplained.
+  though its rows were still trained on; iterations 3–4 recovered unaided. It was
+  also the worst round of the first, invalidated run (6 of 15 failed there, 54
+  crashes), though only the valid run lost every rollout. Unexplained.
 - **58 of 75 rollouts completed.** The 17 failures (iteration 2, plus two Monza
   rollouts in iteration 5) were still kept in the training set.
 - **The speed cap is an input**, as argued in §4.3. The strict scan-only
@@ -412,7 +413,7 @@ to have silently, not merely absent today.
    practical argument for this whole approach.
 2. **Sweep the BC:DAgger ratio.** 50/50 halved the offline gap at no cost to
    driving. The optimum is somewhere and has not been located.
-3. **Explain iteration 2.** Reproducible failure, unexplained.
+3. **Explain iteration 2.** The worst round in both runs, and the cause is unknown.
 4. **The scan-only ablation**, to quantify precisely what the cap input buys.
 5. **Per-wheel contact sensors**, for a cleaner crash definition.
 
@@ -463,10 +464,11 @@ ros2 run hunter_dataset evaluate_policies --plan $PLAN --out results/eval --laps
 
 | Document | Purpose |
 |---|---|
-| [`../README.md`](../README.md) | Overview, architecture, results, troubleshooting |
+| [`../README.md`](../README.md) | Overview, results, setup, running the scripts |
 | [`../QUICKSTART.md`](../QUICKSTART.md) | Clone to driving in three commands |
+| [`TECHNICAL_REFERENCE.md`](TECHNICAL_REFERENCE.md) | Tracks, sensing, dataset schema, controller, ROS interface, known limitations, full troubleshooting |
 | [`phases_6_8_simple.md`](phases_6_8_simple.md) | The learning phase in plain language — to learn from and teach from |
-| [`phases_6_8_explained.md`](phases_6_8_explained.md) | Technical reference with exact figures |
+| [`phases_6_8_explained.md`](phases_6_8_explained.md) | The learning phase in technical detail, with exact figures |
 | `results/eval_v1/eval_all.csv` | Every evaluation run: 84 rows, including 18 superseded runs with the broken discrete bins (`*_BROKENBINS`) |
 
 ## Appendix C — Glossary
